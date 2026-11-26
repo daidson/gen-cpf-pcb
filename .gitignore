@@ -1,0 +1,34 @@
+# Dados, artefatos de treino e ambientes permanecem externos.
+data/
+datasets/
+runs/
+experiments/
+outputs/
+checkpoints/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pt
+*.pth
+*.onnx
+*.zip
+*.cache
+.DS_Store
+Thumbs.db
+
+# Material operacional local e versões auxiliares de revisão.
+/coordination/
+/architecture/v1/
+/architecture/v2/README.md
+/architecture/v2/visual_review.json
+/architecture/v2/artifact_manifest.json
+/tools/local_*

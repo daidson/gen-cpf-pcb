@@ -1,0 +1,22 @@
+% Captions for manuscript integration; the host chooses placement and numbering.
+% Symbol definitions accompany the method, not an invented experimental result.
+\newcommand{\MethodCaption}{Esquema metodológico proposto.
+(a) O operador $\mathcal{C}_{\rho}$ atua apenas no TRAIN rotulado de origem
+$\mathcal{D}_{s}^{\mathrm{tr}}$, com $\rho\leq0.25$; o professor
+$f_{\theta_{\rho}}$ gera candidatos $(b_i,c_i,s_i)$ nas imagens não rotuladas
+$\mathcal{U}_{t}^{\mathrm{tr}}$ do alvo.
+(b) Os mesmos candidatos são selecionados por limiar fixo ou CPF para produzir
+conjuntos distintos $\widehat{\mathcal{D}}_{t}^{F}$ e
+$\widehat{\mathcal{D}}_{t}^{C}$ e treinar estudantes separados.
+(c) Gen0 e ambos os Gen1 são avaliados com GT de IC em placas distintas.
+A linha tracejada indica a referência Gen0; não há retorno do TEST ao treino.
+Inicialização e eventual suporte da fonte permanecem em definição e são
+abstraídos no painel de adaptação.}
+
+\newcommand{\CPFRuleCaption}{Estrutura do operador \texttt{high} inspirado no
+código PWOOD. Após ajustar uma mistura de duas gaussianas, toma-se o score do
+ponto atribuído ao componente 1 com maior densidade da mistura. O chamador
+oficial seleciona scores estritamente maiores que esse limiar. Não é um corte
+de posterior 0,5. A aplicação pós-processada no GEN é uma adaptação; escopo,
+proteções e fallback ainda precisam ser definidos. Não há dados experimentais
+representados neste esquema.}
