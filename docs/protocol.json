@@ -1,29 +1,6 @@
 {
-  "date": "2026-11-26",
+  "date": "2026-11-27",
   "question": "Does CPF-inspired pseudo-label filtering improve GEN domain adaptation from FICS-PCB to PCB DSLR against fixed-threshold filtering?",
-  "proposed_start": {
-    "architecture": "YOLOv8m candidate; one architecture, final choice pending",
-    "policies": [
-      "fixed threshold",
-      "CPF-inspired filter"
-    ],
-    "terminal_generation": "under revision: Gen1 minimum proposed for deadline; previous Gen3 proposal not frozen",
-    "paired_controls": [
-      "teacher",
-      "student initialization",
-      "same teacher candidate pool for Gen1 filter comparison; identical candidate-generation rules for later divergent teachers",
-      "NMS",
-      "resolution",
-      "training budget",
-      "seed"
-    ],
-    "outcomes": [
-      "IC AP50",
-      "IC AP50-95",
-      "IC precision and recall",
-      "filter diagnostics"
-    ]
-  },
   "implementation_differences_to_document": [
     "Official CPF uses dense predictions per image inside a teacher-student loss",
     "Initial GEN adaptation may use detector outputs after inference postprocessing",
@@ -36,7 +13,7 @@
     "A pseudo-label-free image may still contain missed objects; treating it as negative is a supervision decision, not a neutral merge fix.",
     "Historical dataset exposure must be disclosed; a new split is not an untouched benchmark."
   ],
-  "status": "design_in_preparation_no_new_training",
+  "status": "design_approved_execution_preparation",
   "accepted": {
     "source": "FICS-PCB with labels",
     "target_training": "PCB DSLR images without target ground truth",
@@ -47,11 +24,11 @@
     "quantitative_target_class": "IC",
     "delivery_date": "2026-12-15",
     "architecture_count": 1,
-    "architecture_choice": "pending; YOLOv8m proposed for existing integration",
+    "architecture_choice": "YOLOv8m",
     "source_noise": {
       "applies_to": "FICS TRAIN annotation copies only",
       "max_total_affected_fraction": 0.25,
-      "noise_type": "removal by annotation identity proposed; recipe pending",
+      "noise_type": "class-stratified removal by annotation identity across six variants",
       "dev_test_corrupted": false
     },
     "target_noise": {
@@ -59,7 +36,14 @@
       "labels": "teacher-generated pseudo-labels only",
       "actual_error_rate": "unknown; not constrained to 25 percent"
     },
-    "new_dataset_preparation": "GT-independent direction validated; mask, split, truncation and exact geometry remain pending",
+    "new_dataset_preparation": {
+      "dslr_train_boards": 99,
+      "dslr_test_boards": 66,
+      "split_seed": 42,
+      "stratify_by": "number of recordings",
+      "tile_size_px": 512,
+      "minimum_board_mask_coverage": 0.5
+    },
     "implementation_decisions_20261126": {
       "empty_tiles": "same image set in paired arms; empty YOLO labels teach background",
       "gmm": "scikit-learn version pinned; parity tests required and not yet performed",
@@ -72,12 +56,40 @@
     "visibility": "private"
   },
   "pending": [
-    "student initialization: COCO or teacher",
-    "source support and verified TRAIN-only labels",
-    "source noise recipe and annotation identity",
-    "DSLR split, mask, borders, truncation and incomplete annotations",
-    "training recipe and checkpoint selection",
-    "post-teacher TRAIN-only diagnostic gate for CPF settings",
-    "replication decision before TEST"
-  ]
+    "verify annotation identities, realized removal rate and manifests",
+    "record exact border handling and validated truncation convention",
+    "freeze training recipe and checkpoint selection details",
+    "freeze collection settings and verify fixed threshold provenance before collecting",
+    "freeze CPF settings using the two DSLR TRAIN pools without ground truth",
+    "decide replication before observing TEST metrics",
+    "confirm origin code reuse permissions before incorporation"
+  ],
+  "design": {
+    "architecture": "YOLOv8m",
+    "policies": [
+      "fixed threshold",
+      "CPF-inspired filter"
+    ],
+    "terminal_generation": "Gen1",
+    "paired_controls": [
+      "teacher",
+      "student initialization",
+      "identical post-NMS pool within each Gen1 pair",
+      "NMS",
+      "resolution",
+      "training budget",
+      "seed"
+    ],
+    "outcomes": [
+      "IC AP50",
+      "IC AP50-95",
+      "IC precision and recall",
+      "filter diagnostics"
+    ],
+    "teacher_count": 2,
+    "student_count": 4,
+    "training_seed_count": 1,
+    "student_initialization": "COCO",
+    "student_training": "DSLR TRAIN tiles with teacher-generated pseudo-labels only"
+  }
 }
