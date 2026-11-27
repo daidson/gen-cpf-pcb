@@ -16,7 +16,9 @@ comparação descritiva. A entrega está prevista para 15/12/2026.
 - **Fonte.** Usar o split v3. Remover anotações por identidade de anotação no
   recorte de origem, estratificando por classe e aplicando o mesmo sorteio
   às seis versões do recorte. Preservar todas as imagens e manter DEV e TEST
-  limpos. Registrar a taxa efetiva e o vínculo de cada rótulo.
+  limpos. Usar a semente de remoção 271126. As linhas duplicadas de um mesmo recorte
+  contam como uma identidade e saem juntas se sorteadas. Registrar a taxa
+  efetiva e o vínculo de cada rótulo.
 - **Alvo.** Dividir por placa física em 99 TRAIN e 66 TEST, com semente 42
   registrada antes da atribuição. Estratificar pelo número de gravações.
   Relatar exposição histórica separadamente. Usar grade de 512 px e manter
@@ -41,7 +43,7 @@ comparação descritiva. A entrega está prevista para 15/12/2026.
 |---|---|
 | Antes de gerar dados | Registrar sementes de split, ruído e treino separadamente. Fixar regra das bordas e mapeamento de identidades. Criar saídas versionadas e testar o isolamento das partições. |
 | Antes de Gen0 | Fixar pesos iniciais, orçamento, épocas, paciência, checkpoint e versões. Confirmar que somente FICS TRAIN entra no ajuste de pesos. |
-| Antes da coleta TRAIN | Registrar piso de coleta, NMS e limites de candidatos. Documentar a procedência do controle fixo de 0,25 antes de adotá-lo. |
+| Antes da coleta TRAIN | Registrar piso de coleta, NMS e limites de candidatos. Fixar o controle. A seção IV-C do GEN usa 0,25 na PCB-DSLR e sua Equação 2 aplica comparação inclusiva. |
 | Após Gen0, antes de Gen1 | Verificar os pools e congelar grupo, regra de fallback e parâmetros do CPF usando diagnósticos TRAIN sem GT. Uma eventual recoleta gera nova versão do pool antes de qualquer comparação. Cada par usa exatamente o mesmo pool. |
 | Antes de avaliar TEST | Fixar decisão de replicação e versão de avaliador, incluindo limites de detecções, regra de truncamento e tratamento de tiles negativos e anotações incompletas. |
 
@@ -51,6 +53,8 @@ para GT regular. Aplicar o pré-filtro acordado e rodar COCOeval sobre caixas
 regulares com `iscrowd=0`. Validar com casos sintéticos, incluindo sobreposição,
 empates, duplicatas, tiles negativos e saturação. Explicitar o pré-filtro ao
 relatar AP. A versão candidata da figura fica em revisão local.
+
+Referência do controle: [Silva et al., GEN, 2025](https://doi.org/10.1109/OJCS.2025.3584297). O valor é um precedente de protocolo, com detector e supervisão diferentes dos deste estudo.
 
 O [registro JSON](protocol.json) mantém a configuração de alto nível. O
 [plano de execução](EXECUTION.md) define as entregas e verificações.

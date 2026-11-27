@@ -29,7 +29,9 @@
       "applies_to": "FICS TRAIN annotation copies only",
       "max_total_affected_fraction": 0.25,
       "noise_type": "class-stratified removal by annotation identity across six variants",
-      "dev_test_corrupted": false
+      "dev_test_corrupted": false,
+      "seed": 271126,
+      "duplicate_rows": "merge by annotation identity so selected duplicates are all removed"
     },
     "target_noise": {
       "artificial_corruption": false,
@@ -59,7 +61,7 @@
     "verify annotation identities, realized removal rate and manifests",
     "record exact border handling and validated truncation convention",
     "freeze training recipe and checkpoint selection details",
-    "freeze collection settings and verify fixed threshold provenance before collecting",
+    "freeze collection settings and freeze the fixed threshold before collecting",
     "freeze CPF settings using the two DSLR TRAIN pools without ground truth",
     "decide replication before observing TEST metrics",
     "confirm origin code reuse permissions before incorporation"
@@ -90,6 +92,13 @@
     "student_count": 4,
     "training_seed_count": 1,
     "student_initialization": "COCO",
-    "student_training": "DSLR TRAIN tiles with teacher-generated pseudo-labels only"
+    "student_training": "DSLR TRAIN tiles with teacher-generated pseudo-labels only",
+    "fixed_control_reference": {
+      "score": 0.25,
+      "comparison": "inclusive (GEN equation 2)",
+      "doi": "10.1109/OJCS.2025.3584297",
+      "section": "IV-C, PCB-DSLR",
+      "status": "historical basis verified; freeze before collection"
+    }
   }
 }
