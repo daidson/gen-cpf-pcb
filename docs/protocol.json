@@ -13,7 +13,7 @@
     "A pseudo-label-free image may still contain missed objects; treating it as negative is a supervision decision, not a neutral merge fix.",
     "Historical dataset exposure must be disclosed; a new split is not an untouched benchmark."
   ],
-  "status": "design_approved_execution_preparation",
+  "status": "six_checkpoints_frozen_evaluator_synthetically_validated",
   "accepted": {
     "source": "FICS-PCB with labels",
     "target_training": "PCB DSLR images without target ground truth",
@@ -58,12 +58,9 @@
     "visibility": "private"
   },
   "pending": [
-    "verify annotation identities, realized removal rate and manifests",
     "record exact border handling and validated truncation convention",
-    "freeze training recipe and checkpoint selection details",
-    "freeze collection settings and freeze the fixed threshold before collecting",
-    "freeze CPF settings using the two DSLR TRAIN pools without ground truth",
-    "decide replication before observing TEST metrics",
+    "inventory DSLR TEST annotation eligibility before scoring",
+    "approve TEST inference settings before running the six checkpoints",
     "confirm origin code reuse permissions before incorporation"
   ],
   "design": {
@@ -91,6 +88,9 @@
     "teacher_count": 2,
     "student_count": 4,
     "training_seed_count": 1,
+    "training_seed": 42,
+    "primary_metric": "IC AP50-95 on DSLR TEST",
+    "comparison_scope": "descriptive paired comparisons",
     "student_initialization": "COCO",
     "student_training": "DSLR TRAIN tiles with teacher-generated pseudo-labels only",
     "fixed_control_reference": {
@@ -98,7 +98,7 @@
       "comparison": "inclusive (GEN equation 2)",
       "doi": "10.1109/OJCS.2025.3584297",
       "section": "IV-C, PCB-DSLR",
-      "status": "historical basis verified; freeze before collection"
+      "status": "frozen for both training conditions"
     }
   }
 }

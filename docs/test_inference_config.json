@@ -1,0 +1,10 @@
+{
+  "imgsz": 640,
+  "conf_floor": 0.01,
+  "iou": 0.7,
+  "max_det": 300,
+  "class_policy": "all",
+  "nms": "class-aware",
+  "device": "0",
+  "batch": 1
+}
