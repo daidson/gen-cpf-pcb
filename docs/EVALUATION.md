@@ -3,7 +3,8 @@
 A coorte contém T0, T25, S0-Fixo, S0-CPF, S25-Fixo e S25-CPF.
 O desfecho principal é AP50–95 de IC. Reportar AP50 junto e calcular
 CPF − Fixo separadamente para cada condição. Uma semente permite uma
-comparação descritiva.
+comparação descritiva. A rodada de 08/12/2026 está consolidada em
+[Resultados finais](RESULTS.md).
 
 - `gen_cpf_pcb.dslr_eval_gt` inventaria, constrói e verifica as anotações
   de avaliação. Usa ângulos em graus e produz COCO com regiões truncadas
